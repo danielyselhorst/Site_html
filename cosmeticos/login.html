@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eee;
+        }
+
+        #paragrafo1 {
+            margin: 0 auto;
+            margin-top: 250px;
+            padding: 20px;
+            color: #000000;
+            background-color: rgb(165, 128, 153);
+            width: 400px;
+            text-align: center;
+        }
+
+        input {
+            padding: 5px;
+            width: 60%;
+            margin-top: 9px;
+        }
+
+        button {
+            padding: 5px 30px;
+            margin-top: 10px;
+
+        }
+
+        p {
+            margin-top: 50px;
+        }
+
+        .erro {
+            color: red;
+        }
+
+        .sucesso {
+            color: green;
+        }
+
+        .email {
+            text-align: left;
+            margin-left: -210px;
+        }
+
+        .senha {
+            text-align: left;
+            margin-left: -210px;
+        }
+    </style>
+
+    </style>
+</head>
+
+<body>
+
+    <header class="topo">
+        <img src="img/logo2.png" style="width: 70px; height: 50px; margin-top: 0px;">
+
+        <div class="menu">
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="" onclick="alert('Você ainda não esta logado!!')">🛒</a>
+        </div>
+    </header>
+
+    <div id="paragrafo1">
+        <img src="img/logo2.png" style="width: 70px; height: 50px;"><br><br>
+
+        <h3>Login</h3><br>
+
+        <label class="email">Email:</label><br>
+        <input type="text" id="email"><br><br>
+
+        <label class="senha">Senha:</label><br>
+        <input type="password" id="senha"><br><br>
+
+        <button onclick="login()">Entrar</button>
+
+        <p id="mensagem"></p>
+
+        <p>Não tem uma conta? <a href="cadastro.html">Fazer cadastro</a></p>
+    </div>
+
+    <script>
+        
+        let usuarios = [
+            { email: "dani@gmail.com", senha: "123456" },
+            { email: "teste@.com", senha: "senha" },
+            { email: "ana@.com", senha: "9968" }
+        ];
+
+        function login() {
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+            let mensagem = document.getElementById("mensagem");
+
+            let usuarioEncontrado = usuarios.find(u => u.email === email && u.senha === senha);
+
+            if (usuarioEncontrado) {
+                mensagem.className = "sucesso";
+                mensagem.innerText = "Login realizado com sucesso!";
+
+                window.location.href = "home.html";
+            } else {
+                mensagem.className = "erro";
+                mensagem.innerText = "Email ou senha incorretos!";
+            }
+        }
+    </script>
+
+
+
+</body>
+
+</html>

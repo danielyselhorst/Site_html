@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topo">
+    <img src="img/logo2.png" style="width: 70px; height: 50px; margin-top: 0px;">
+
+    <div class="menu">
+      <a href="home.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="carinho.html">🛒</a>
+    </div>
+  </header>
+
+  <div class="slideshow-container">
+
+    <div class="mySlides fade">
+      <div class="numbertext"></div>
+      <img src="img/imagem1.png" style="width:100%">    
+    </div>
+
+    <div class="mySlides fade">
+      <div class="numbertext"></div>
+      <img src="img/imagem2.png" style="width:100%"> 
+    </div>
+
+    <div class="mySlides fade">
+      <div class="numbertext"></div>
+      <img src="img/imagem3.png" style="width:100%">
+    </div>
+
+  </div>
+  <br>
+
+  <div style="text-align:center">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let i;
+      let slides = document.getElementsByClassName("mySlides");
+      let dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1 }
+      for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex - 1].style.display = "block";
+      dots[slideIndex - 1].className += " active";
+      setTimeout(showSlides, 2000);
+    }
+  </script>
+  <br><br>
+  
+
+  <div class="carrossel-container">
+    <h1 class="titulo">os queridinhos da Blush Cosmetics</h1><br><br>
+    <button class="seta esquerda" onclick="rolar(-1)">&#10094;</button>
+
+    <div class="carrossel" id="carrossel">
+      <img src="img/batom1.png" alt="Imagem 1">
+      <img src="img/rimel1.png" alt="Imagem 2">
+      <img src="img/perfume.png" alt="Imagem 3">
+      <img src="img/perfume2.png" alt="Imagem 4">
+      <img src="img/perfume3.png" alt="Imagem 5">
+      <img src="img/sabonete.png" alt="Imagem 6">
+      <img src="img/desodorante.png" alt="Imagem 7">
+      <img src="img/creme.png" alt="Imagem 8">
+      <img src="img/cabelo.png" alt="Imagem 9">
+      <img src="img/cabelo2.png" alt="Imagem 10">
+    </div>
+
+    <button class="seta direita" onclick="rolar(1)">&#10095;</button>
+  </div>
+
+  <script>
+    function rolar(direcao) {
+      const carrossel = document.getElementById("carrossel");
+      const largura = carrossel.clientWidth;
+      carrossel.scrollBy({
+        left: direcao * largura / 2,
+        behavior: 'smooth'
+      });
+    }
+  </script><br><br><br><br><br>
+
+<h1 class="titulo">você vai amar essas novidades</h1><br><br><br>
+  <div class="compra1">
+   
+
+    <img src="img/Primer.png" alt="primer">
+
+    <div class="descricao">
+      <p>Kit Una Rotina de Maquiagem com Primer Blur e Bruma Hidratante Fixadora (2 produtos)</p>
+      <p>R$ 98,80</p>
+    </div>
+
+  </div><br>
+
+  <div class="compra1">
+
+    <img src="img/batom.png" alt="batom">
+
+    <div class="descricao">
+      <p>Batom Matte Faces 3,5g</p>
+      <div class="cores">
+        <div class="cor" style="background-color: rgb(240, 96, 96);"></div>
+        <div class="cor" style="background-color: rgb(221, 11, 109);"></div>
+        <div class="cor" style="background-color: rgb(133, 12, 12);"></div>
+        <div class="cor" style="background-color: rgb(243, 159, 166);"></div>
+      </div>
+      <p>R$ 16,90</p>
+
+    </div><br>
+
+  </div><br>
+
+  <div class="compra1">
+
+    <img src="img/rimel.png" alt="rimel">
+
+    <div class="descricao">
+      <p>Multimáscara para Cílios à Prova D’Água Faces</p>
+      <p>R$ 55,90</p>
+    </div>
+
+  </div><br>
+
+  <div class="compra1">
+
+    <img src="img/kit.png" alt="rimel">
+
+    <div class="descricao">
+      <p>Presente Natura Aura Alba Completo (3 produtos)</p>
+      <p>R$ 379,60</p>
+    </div>
+
+  </div><br>
+
+  <div class="compra1">
+
+    <img src="img/cabelo.png" alt="rimel">
+
+    <div class="descricao">
+      <p>Kit Reparador Tododia Flor de Cereja e Abacate</p>
+      <p>R$ 62,82</p>
+    </div>
+
+  </div><br>
+
+
+  <div class="container">
+    <div class="coluna">
+      <h4>a blush<br> cosmetics</h4><br>
+      <p>Bem Estar Bem</p>
+      <p>Sustentabilidade</p>
+      <p>Iniciativas</p>
+      <p>Trabalhe Conosco</p>
+      <p>Segurança da Informação</p>
+    </div>
+
+    <div class="coluna">
+      <h3>suporte</h3><br>
+      <p>Aviso de Privacidade</p>
+      <p>Clientes e Usuários do Site</p>
+      <p>Consultoras</p>
+      <p>Candidatas a Vagas</p>
+      <p>Funcionárias de Fornecedores</p>
+      <p>Políticas de Compra</p><br><br>
+    </div>
+
+    <div class="coluna">
+      <h3>atendimento</h3><br>
+      <p>Encontre a Blush Cosmetics</p>
+      <p>Ajuda e Contato</p>
+      <p>Ouvidoria</p>
+    </div>
+
+    <div class="coluna">
+      <h3>perfis</h3><br>
+      <p>Consultores Blush Cosmetics</p>
+      <p>Força de Vendas</p>
+      <p>Investidores</p>
+      <p>Fornecedores</p>
+    </div>
+
+    <img src="img/local1.png" style="width: 40px; height: 40px; margin-top: 170px;">
+    <img src="img/face.png" style="width: 40px; height: 40px; margin-top: 170px;">
+    <img src="img/insta.png" style="width: 40px; height: 40px; margin-top: 170px;">
+    <img src="img/telefone.png" style="width: 40px; height: 40px; margin-top: 170px;">
+  </div>
+
+
+
+</body>
+
+</html>

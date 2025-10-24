@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eee;
+    }
+
+    #paragrafo1 {
+        margin: 0 auto;
+        margin-top: 200px;
+        padding: 10px;
+        color: rgb(7, 2, 2);
+        background-color: rgb(165, 128, 153);
+        width: 400px;
+        height: 400px;
+    }
+
+    .nome {
+        text-align: left;
+        margin-left: 116px;
+    }
+
+    .senha {
+        text-align: left;
+        margin-left: 116px;
+    }
+
+    .email {
+        text-align: left;
+        margin-left: 116px;
+    }
+
+    .confirmar {
+        text-align: left;
+        margin-left: 116px;
+    }
+
+    #mensagem {
+        color: red;
+        font-family: Arial, sans-serif;
+        margin-top: 40px;
+
+    }
+
+    .erro {
+        color: red;
+    }
+
+    .sucesso {
+        color: green;
+    }
+</style>
+
+<body>
+    <header class="topo">
+        <div class="logo">BOSCH</div>
+
+        <div class="menu">
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="" onclick="alert('Você ainda não esta cadastrado!!')">🛒</a>
+        </div>
+    </header>
+
+    <div id="paragrafo1" class="formatacao" , style="text-align: center;"><br>
+
+        <img src="img/logo2.png" style="width: 70px; height: 50px; margin-top: 0px;">
+
+        <h3>Cadastro</h3><br><br>
+
+        <div class="nome">
+            <label>Nome:</label><br>
+        </div>
+
+        <input type="text" nome="nome">
+        <br><br>
+
+        <div class="email">
+            <label>Email:</label><br>
+        </div>
+
+        <input type="text" email="email">
+        <br><br>
+
+        <div class="senha">
+            <label>Senha:</label><br>
+        </div>
+
+        <input type="text" id="senha">
+        <br> <br>
+
+        <div class="confirmar">
+            <label>Confirmar senha:</label><br>
+        </div>
+
+        <input type="text" id="confirmarSenha">
+        <br> <br><br>
+
+        <button onclick="verificarSenha()">Cadastrar</button>
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        function verificarSenha() {
+            let senha = document.getElementById("senha").value;
+            let confirmar = document.getElementById("confirmarSenha").value;
+            let msg = document.getElementById("mensagem");
+
+            if (senha === confirmar && senha !== "") {
+                msg.style.color = "green";
+                msg.innerText = "Senhas iguais!";
+                window.location.href = "home.html";
+            } else {
+                msg.style.color = "red";
+                msg.innerText = "Senhas incorreta! Tente novamente.";
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>
